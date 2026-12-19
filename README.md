@@ -4,7 +4,7 @@ Can language models paint famous artworks from memory, using only text?
 
 **[See every picture, the results, and rank a set yourself](https://le-big-mac.github.io/dalibench/)**
 
-![The Great Wave at 128 cells wide: the original, then nine models' pictures in the judges' order](docs/great-wave-128.png)
+![The Great Wave at 128 cells wide: the original, then ten models' pictures in the judges' order](docs/great-wave-128.png)
 
 ## How it works
 
@@ -17,22 +17,23 @@ The exact prompts, the judging protocol, and the scoring are in [docs/method.md]
 
 ## Results
 
-Sixteen paintings, ten models at their highest reasoning effort, one attempt per painting and size. We choose 128 as the headline number, as it's where the capability difference between models is most visible.
+Sixteen paintings, eleven models at their highest reasoning effort, one attempt per painting and size. We choose 128 as the headline number, as it's where the capability difference between models is most visible.
 
 | | Model | Rank score at 128 wide |
 | --- | --- | --- |
-| 1 | Fable 5.2 | 0.90 |
-| 2 | GPT-6.2 Astra | 0.89 |
-| 3 | Gemini 4 Carbon | 0.71 |
-| 4 | Opus 5.5 | 0.67 |
-| 5 | Fable 5 | 0.60 |
-| 6 | Sonnet 5.5 | 0.52 |
-| 7 | GLM 5.3 | 0.29 |
-| 8 | Haiku 5.5 | 0.20 |
-| 9 | Sonnet 5 | 0.19 |
-| 10 | Inkling 2 Small | 0.06 |
+| 1 | GPT-6.3 Astra | 0.97 |
+| 2 | GPT-6.2 Astra | 0.83 |
+| 3 | Fable 5.2 | 0.81 |
+| 4 | Gemini 4 Carbon | 0.63 |
+| 5 | Opus 5.5 | 0.56 |
+| 6 | Fable 5 | 0.55 |
+| 7 | Sonnet 5.5 | 0.47 |
+| 8 | GLM 5.3 | 0.25 |
+| 9 | Haiku 5.5 | 0.18 |
+| 10 | Sonnet 5 | 0.17 |
+| 11 | Inkling 2 Small | 0.06 |
 
-Rank score: how often a model's pictures beat the others at this size (0 never, 1 always). The top two are not separated at this size, and nor are the third and fourth, or the eighth and ninth. The lead changes with the size: Gemini 4 Carbon is ahead at 16 wide, and GPT-6.2 Astra at 32 and 64. GLM 5.3 is text only: it had [no multimodal training](https://docs.z.ai/guides/transparency). The other sizes, the cost and time per picture, and the pictures themselves are on [the site](https://le-big-mac.github.io/dalibench/); the run's transcripts and judgements are not in this repository.
+Rank score: how often a model's pictures beat the others at this size (0 never, 1 always). GPT-6.3 Astra is ahead of every other model at this size; the second and third are not separated, and nor are the fourth to sixth, or the eighth to tenth. GPT-6.3 Astra also leads alone at 64 wide; at 16 wide it is not separated from GPT-6.2 Astra and Gemini 4 Carbon, and at 32 wide not from GPT-6.2 Astra. When GPT-6.3 Astra joined, every set was judged again with its picture in it, which is why the other models' scores changed. Its pictures were made with the harness's current prompt wording (A5), the other models' with the published run's (A3). GLM 5.3 is text only: it had [no multimodal training](https://docs.z.ai/guides/transparency). The other sizes, the cost and time per picture, and the pictures themselves are on [the site](https://le-big-mac.github.io/dalibench/); the run's transcripts and judgements are not in this repository.
 
 Four things to keep in mind:
 

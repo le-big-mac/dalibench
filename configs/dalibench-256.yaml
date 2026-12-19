@@ -1,6 +1,6 @@
-# The two best models of DaliBench at 256 cells wide, twice the largest width of the published run.
+# The three best models of DaliBench at 256 cells wide, twice the largest width of the published run.
 #
-# Claude Fable 5.2 and GPT-6.2 Astra, one attempt at each of the sixteen paintings, with the model
+# GPT-6.3 Astra, GPT-6.2 Astra and Claude Fable 5.2, one attempt at each of the sixteen paintings, with the model
 # settings of configs/dalibench.yaml. These pictures are not judged: the config lists no judge.
 # The API keys are read from the environment: ANTHROPIC_API_KEY and OPENAI_API_KEY.
 #
@@ -31,7 +31,7 @@ paintings:
 widths: [256]
 repeats: 1
 limits:
-  max_steps: 100                 # model calls per attempt. Of the published 256-wide pictures, GPT-6.2 Astra's had 100 and Fable 5.2's had 40.
+  max_steps: 100                 # model calls per attempt. Of the published 256-wide pictures, GPT-6.2 Astra's had 100, Fable 5.2's 40, and GPT-6.3 Astra's 29 to 68.
   max_minutes: 180
   max_nudges: 3
 retries: {call_retries: 8, restarts: 2, backoff_seconds: 2, backoff_max_seconds: 60}
@@ -49,6 +49,14 @@ models:
   - name: gpt-6.2-astra
     provider: openai
     model: gpt-6.2-astra
+    family: gpt
+    reasoning: {effort: max}
+    max_output_tokens: 128000
+    price: {input_per_mtok: 8.0, output_per_mtok: 40.0}
+    options: {api_key_env: OPENAI_API_KEY}
+  - name: gpt-6.3-astra
+    provider: openai
+    model: gpt-6.3-astra
     family: gpt
     reasoning: {effort: max}
     max_output_tokens: 128000
