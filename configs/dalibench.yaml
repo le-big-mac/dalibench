@@ -1,4 +1,4 @@
-# DaliBench: sixteen paintings at four widths, eleven model entries, two judges.
+# DaliBench: sixteen paintings at four widths, twelve model entries, two judges.
 #
 # Every model is at its provider's highest reasoning setting. Claude Haiku 5.5 is listed a second
 # time at its default effort and kept aside from the scores (see `aside` at the end).
@@ -116,6 +116,14 @@ models:
     max_output_tokens: 128000
     price: {input_per_mtok: 8.0, output_per_mtok: 40.0}
     options: {api_key_env: OPENAI_API_KEY}
+  - name: gpt-6.3-astra
+    provider: openai
+    model: gpt-6.3-astra
+    family: gpt
+    reasoning: {effort: max}
+    max_output_tokens: 128000
+    price: {input_per_mtok: 8.0, output_per_mtok: 40.0}
+    options: {api_key_env: OPENAI_API_KEY}
   - name: glm-5.3
     provider: openai_compat
     model: z-ai/glm-5.3
@@ -162,7 +170,7 @@ judges:
 
 judge:
   repeats: 3                     # judging calls per set, each with fresh random labels and order
-  max_per_call: 12               # the up to eleven pictures of a painting at one width are ranked in one call
+  max_per_call: 12               # the up to twelve pictures of a painting at one width are ranked in one call
   peak_size: true                # also rank each model's own sizes of a painting against each other
 
 # Made and judged like the others, but left out of every comparison when the scores are computed.
